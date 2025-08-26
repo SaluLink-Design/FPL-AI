@@ -340,10 +340,14 @@ class FPLPredictor:
             # Fetch data
             bootstrap = self.analyzer.data_manager.fetch_bootstrap()
             fixtures = self.analyzer.data_manager.fetch_fixtures()
-            
+
+            # Get gameweek information
+            from fpl_gameweek import get_current_gameweek_info
+            gameweek_info = get_current_gameweek_info(bootstrap, fixtures)
+
             # Build team mappings
             team_id_to_name, team_id_to_short_name = self.analyzer.build_team_maps(bootstrap)
-            
+
             # Calculate fixture difficulties
             team_next_diff = self.analyzer.compute_fixture_difficulty(fixtures)
             
