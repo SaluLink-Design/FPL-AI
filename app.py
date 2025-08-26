@@ -278,7 +278,7 @@ class FPLHandler(SimpleHTTPRequestHandler):
                     <div class="content">
                         <div class="info-section">
                             <h3>🎯 About This Tool</h3>
-                            <p>Our AI analyzes live Fantasy Premier League data to suggest the optimal 15-player squad for the upcoming gameweek. The system considers player form, predicted points, fixture difficulty, and value to build the best possible team within FPL constraints.</p>
+                            <p>Our AI analyzes live Fantasy Premier League data to suggest the optimal 15-player squad for <strong>each specific gameweek</strong>. Using the official FPL API (<code>bootstrap-static</code>), the system automatically detects the current/next gameweek and considers player form, predicted points, fixture difficulty, and value to build the best possible team within FPL constraints.</p>
                         </div>
                         
                         <div class="features">
