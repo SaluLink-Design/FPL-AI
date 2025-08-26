@@ -326,6 +326,15 @@ class FPLHandler(SimpleHTTPRequestHandler):
                             </div>
                         </div>
                         
+                        <div class="api-info" style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin-bottom: 20px; font-family: monospace;">
+                            <h4 style="margin: 0 0 10px 0; color: #37003c;">📡 Live API Data Sources</h4>
+                            <div style="color: #666;">
+                                <div>🔗 <strong>bootstrap-static:</strong> https://fantasy.premierleague.com/api/bootstrap-static/</div>
+                                <div>⚽ <strong>fixtures:</strong> https://fantasy.premierleague.com/api/fixtures/</div>
+                                <div style="margin-top: 10px; font-size: 0.9em;">💾 Data cached for 6 hours for optimal performance</div>
+                            </div>
+                        </div>
+
                         <div class="predict-section">
                             <button class="predict-button" onclick="generatePrediction()">
                                 🚀 Generate Squad Prediction
