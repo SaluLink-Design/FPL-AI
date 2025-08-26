@@ -395,10 +395,18 @@ class FPLPredictor:
     def format_predictions(self, predictions: Dict[str, Any]) -> str:
         """Format predictions for display"""
         if not predictions["success"]:
-            return f"�� Prediction failed: {predictions['error']}"
+            return f"❌ Prediction failed: {predictions['error']}"
         
         output = []
         output.append("=== FPL AI Squad Suggestions ===")
+
+        # Display gameweek information
+        gw_info = predictions.get("gameweek_info", {})
+        if gw_info and gw_info.get("target_gameweek"):
+            from fpl_gameweek import format_gameweek_info
+            gw_display = format_gameweek_info(gw_info)
+            output.append(gw_display)
+
         output.append("")
         
         # Group Best XI by position
