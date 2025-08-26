@@ -373,6 +373,7 @@ class FPLPredictor:
             
             return {
                 "success": True,
+                "gameweek_info": gameweek_info,
                 "best_xi": best_xi,
                 "bench": bench,
                 "captain": captain,
@@ -394,7 +395,7 @@ class FPLPredictor:
     def format_predictions(self, predictions: Dict[str, Any]) -> str:
         """Format predictions for display"""
         if not predictions["success"]:
-            return f"❌ Prediction failed: {predictions['error']}"
+            return f"�� Prediction failed: {predictions['error']}"
         
         output = []
         output.append("=== FPL AI Squad Suggestions ===")
