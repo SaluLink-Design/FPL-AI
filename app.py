@@ -101,7 +101,7 @@ class FPLHandler(SimpleHTTPRequestHandler):
             </head>
             <body>
                 <div class="container">
-                    <h1>🏆 FPL AI Squad Selector</h1>
+                    <h1>��� FPL AI Squad Selector</h1>
                     
                     <div class="info">
                         <strong>About:</strong> This AI-powered tool analyzes Fantasy Premier League data to suggest the optimal 15-player squad based on form, predicted points, fixture difficulty, and value.
@@ -152,10 +152,10 @@ class FPLHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             
             try:
-                # Try to run the prediction script
-                result = subprocess.run([sys.executable, 'predict.py'], 
-                                      capture_output=True, 
-                                      text=True, 
+                # Try to run the safe prediction script
+                result = subprocess.run([sys.executable, 'predict_safe.py'],
+                                      capture_output=True,
+                                      text=True,
                                       timeout=30)
                 
                 if result.returncode == 0:
