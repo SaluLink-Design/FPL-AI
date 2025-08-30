@@ -19,12 +19,13 @@ FPL_BOOTSTRAP_URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
 FPL_FIXTURES_URL = "https://fantasy.premierleague.com/api/fixtures/"
 CACHE_MAX_AGE = 6 * 60 * 60  # 6 hours
 
-# Default scoring weights as per brief
+# Updated scoring weights - Final Weighting Model
 DEFAULT_WEIGHTS = {
-    "form": 0.40,
-    "predicted_points": 0.30,
+    "predicted_points": 0.45,
     "fixture": 0.20,
-    "value_per_m": 0.10,
+    "value_per_m": 0.15,
+    "rotation_risk": 0.15,
+    "form": 0.05,
 }
 
 POSITION_MAP = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
