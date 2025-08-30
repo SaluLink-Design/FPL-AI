@@ -308,12 +308,8 @@ class FPLHandler(SimpleHTTPRequestHandler):
                             <h3 class="weights-title">📈 Scoring Model Weights</h3>
                             <div class="weights-grid">
                                 <div class="weight-item">
-                                    <span class="weight-label">Player Form</span>
-                                    <span class="weight-value">40%</span>
-                                </div>
-                                <div class="weight-item">
                                     <span class="weight-label">Predicted Points</span>
-                                    <span class="weight-value">30%</span>
+                                    <span class="weight-value">45%</span>
                                 </div>
                                 <div class="weight-item">
                                     <span class="weight-label">Fixture Difficulty</span>
@@ -321,7 +317,15 @@ class FPLHandler(SimpleHTTPRequestHandler):
                                 </div>
                                 <div class="weight-item">
                                     <span class="weight-label">Value per Million</span>
-                                    <span class="weight-value">10%</span>
+                                    <span class="weight-value">15%</span>
+                                </div>
+                                <div class="weight-item">
+                                    <span class="weight-label">Minutes Security</span>
+                                    <span class="weight-value">15%</span>
+                                </div>
+                                <div class="weight-item">
+                                    <span class="weight-label">Player Form</span>
+                                    <span class="weight-value">5%</span>
                                 </div>
                             </div>
                         </div>
