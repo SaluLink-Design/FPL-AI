@@ -234,7 +234,8 @@ class FPLAnalyzer:
                     form=components["form"],
                     predicted_points=components["predicted_points"],
                     fixture_difficulty=team_next_diff.get(player["team"], 3),
-                    value_per_m=components["value_per_m"]
+                    value_per_m=components["value_per_m"],
+                    rotation_security=components["rotation_security"]
                 )
                 candidates.append(candidate)
             except Exception:
