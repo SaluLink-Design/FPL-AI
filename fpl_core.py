@@ -43,6 +43,7 @@ class PlayerPick:
     predicted_points: float
     fixture_difficulty: int
     value_per_m: float
+    rotation_security: float
 
 class FPLDataManager:
     """Handles FPL data fetching and caching"""
