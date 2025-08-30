@@ -183,20 +183,32 @@ class FPLAnalyzer:
         # Value per million
         cost = self.safe_float(player.get("now_cost", 0)) / 10.0
         value_per_m = (predicted_points / cost) if cost > 0 else 0.0
-        
+
+        # Rotation Risk / Minutes Security (higher = better security, less rotation risk)
+        minutes = self.safe_float(player.get("minutes", 0))
+        chance_playing = self.safe_float(player.get("chance_of_playing_next_round", 100)) / 100.0
+
+        # Normalize minutes to 0-10 scale (assuming max ~900 minutes per season so far)
+        minutes_score = min(10.0, minutes / 90.0)  # Each 90min = 1 point, cap at 10
+
+        # Combine minutes security with chance of playing (both 0-10 scale)
+        rotation_security = (0.7 * minutes_score) + (0.3 * chance_playing * 10.0)
+
         # Calculate final weighted score
         final_score = (
-            self.weights["form"] * form +
             self.weights["predicted_points"] * predicted_points +
             self.weights["fixture"] * fixture_score +
-            self.weights["value_per_m"] * value_per_m
+            self.weights["value_per_m"] * value_per_m +
+            self.weights["rotation_risk"] * rotation_security +
+            self.weights["form"] * form
         )
-        
+
         components = {
             "form": form,
             "predicted_points": predicted_points,
             "fixture_score": fixture_score,
             "value_per_m": value_per_m,
+            "rotation_security": rotation_security,
             "final_score": final_score
         }
         
