@@ -334,7 +334,7 @@ class FPLHandler(SimpleHTTPRequestHandler):
                             <h4 style="margin: 0 0 10px 0; color: #37003c;">📡 Live API Data Sources</h4>
                             <div style="color: #666;">
                                 <div>🔗 <strong>bootstrap-static:</strong> https://fantasy.premierleague.com/api/bootstrap-static/</div>
-                                <div>�� <strong>fixtures:</strong> https://fantasy.premierleague.com/api/fixtures/</div>
+                                <div>⚽ <strong>fixtures:</strong> https://fantasy.premierleague.com/api/fixtures/</div>
                                 <div style="margin-top: 10px; font-size: 0.9em;">💾 Data cached for 6 hours for optimal performance</div>
                             </div>
                         </div>
@@ -411,7 +411,7 @@ class FPLHandler(SimpleHTTPRequestHandler):
 
                 debug_output = []
                 debug_output.append("=== GAMEWEEK STATUS DEBUG ===")
-                debug_output.append(f"Total events: {{len(events)}}")
+                debug_output.append(f"Total events: {len(events)}")
                 debug_output.append("")
 
                 # Check first 5 gameweeks
@@ -429,10 +429,10 @@ class FPLHandler(SimpleHTTPRequestHandler):
                     if is_next: status.append("NEXT")
                     if not status: status.append("PENDING")
 
-                    debug_output.append(f"GW{{gw_id}}: {{name}}")
-                    debug_output.append(f"  Status: {{', '.join(status)}}")
-                    debug_output.append(f"  Deadline: {{deadline}}")
-                    debug_output.append(f"  Finished: {{finished}}")
+                    debug_output.append(f"GW{gw_id}: {name}")
+                    debug_output.append(f"  Status: {', '.join(status)}")
+                    debug_output.append(f"  Deadline: {deadline}")
+                    debug_output.append(f"  Finished: {finished}")
                     debug_output.append("")
 
                 # Check detection result
@@ -441,13 +441,13 @@ class FPLHandler(SimpleHTTPRequestHandler):
 
                 debug_output.append("=== DETECTION RESULT ===")
                 if target_gw:
-                    debug_output.append(f"Target GW: {{target_gw['id']}}")
-                    debug_output.append(f"Prediction Type: {{gw_info.get('prediction_type')}}")
+                    debug_output.append(f"Target GW: {target_gw['id']}")
+                    debug_output.append(f"Prediction Type: {gw_info.get('prediction_type')}")
                 else:
                     debug_output.append("No target gameweek found!")
 
                 finished_count = sum(1 for e in events if e.get("finished", False))
-                debug_output.append(f"Finished gameweeks: {{finished_count}}/{{len(events)}}")
+                debug_output.append(f"Finished gameweeks: {finished_count}/{len(events)}")
 
                 self.wfile.write("\\n".join(debug_output).encode('utf-8'))
 
