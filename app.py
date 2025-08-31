@@ -394,67 +394,6 @@ class FPLHandler(SimpleHTTPRequestHandler):
             """
             self.wfile.write(html.encode())
             
-        elif parsed.path == '/debug':
-            self.send_response(200)
-            self.send_header('Content-type', 'text/plain; charset=utf-8')
-            self.end_headers()
-
-            try:
-                from fpl_core import FPLDataManager
-                from fpl_gameweek import get_current_gameweek_info
-
-                data_manager = FPLDataManager()
-                bootstrap = data_manager.fetch_bootstrap()
-                fixtures = data_manager.fetch_fixtures()
-
-                events = bootstrap.get("events", [])
-
-                debug_output = []
-                debug_output.append("=== GAMEWEEK STATUS DEBUG ===")
-                debug_output.append(f"Total events: {len(events)}")
-                debug_output.append("")
-
-                # Check first 5 gameweeks
-                for event in events[:5]:
-                    gw_id = event.get("id", "N/A")
-                    name = event.get("name", "N/A")
-                    finished = event.get("finished", False)
-                    is_current = event.get("is_current", False)
-                    is_next = event.get("is_next", False)
-                    deadline = event.get("deadline_time", "N/A")
-
-                    status = []
-                    if finished: status.append("FINISHED")
-                    if is_current: status.append("CURRENT")
-                    if is_next: status.append("NEXT")
-                    if not status: status.append("PENDING")
-
-                    debug_output.append(f"GW{gw_id}: {name}")
-                    debug_output.append(f"  Status: {', '.join(status)}")
-                    debug_output.append(f"  Deadline: {deadline}")
-                    debug_output.append(f"  Finished: {finished}")
-                    debug_output.append("")
-
-                # Check detection result
-                gw_info = get_current_gameweek_info(bootstrap, fixtures)
-                target_gw = gw_info.get("target_gameweek")
-
-                debug_output.append("=== DETECTION RESULT ===")
-                if target_gw:
-                    debug_output.append(f"Target GW: {target_gw['id']}")
-                    debug_output.append(f"Prediction Type: {gw_info.get('prediction_type')}")
-                else:
-                    debug_output.append("No target gameweek found!")
-
-                finished_count = sum(1 for e in events if e.get("finished", False))
-                debug_output.append(f"Finished gameweeks: {finished_count}/{len(events)}")
-
-                self.wfile.write("\\n".join(debug_output).encode('utf-8'))
-
-            except Exception as e:
-                error_msg = f"Debug Error: {{str(e)}}"
-                self.wfile.write(error_msg.encode('utf-8'))
-
         elif parsed.path == '/predict':
             self.send_response(200)
             self.send_header('Content-type', 'text/plain; charset=utf-8')
