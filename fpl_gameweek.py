@@ -50,11 +50,16 @@ def get_current_gameweek_info(bootstrap: Dict[str, Any], fixtures: List[Dict[str
     if gw_number:
         gw_fixtures = [fx for fx in fixtures if fx.get("event") == gw_number]
     
-    # Determine what we're predicting for
-    prediction_type = "Next Gameweek"
-    if current_gw and not next_gw:
+    # Determine what we're predicting for - prioritize current gameweek
+    # If there's a current gameweek that hasn't finished, predict for that
+    # Otherwise predict for next gameweek
+    if current_gw:
+        target_gw = current_gw
         prediction_type = "Current Gameweek"
-    elif not current_gw and not next_gw:
+    elif next_gw:
+        target_gw = next_gw
+        prediction_type = "Next Gameweek"
+    else:
         prediction_type = "Upcoming Gameweek"
     
     return {
