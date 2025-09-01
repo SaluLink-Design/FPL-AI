@@ -44,7 +44,8 @@ def get_current_gameweek_info(bootstrap: Dict[str, Any], fixtures: List[Dict[str
     # Determine what we're predicting for - prioritize current gameweek
     # If there's a current gameweek that hasn't finished, predict for that
     # Otherwise predict for next gameweek
-    if current_gw:
+    # Skip finished gameweeks even if marked as current (API inconsistency fix)
+    if current_gw and not current_gw.get("finished", False):
         target_gw = current_gw
         prediction_type = "Current Gameweek"
     elif next_gw:
