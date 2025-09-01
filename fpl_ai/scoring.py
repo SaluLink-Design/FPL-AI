@@ -2,10 +2,11 @@ from typing import Dict, Any
 
 
 DEFAULT_WEIGHTS = {
-    "form": 0.40,
-    "predicted_points": 0.30,
+    "predicted_points": 0.45,
     "fixture": 0.20,
-    "value_per_m": 0.10,
+    "value_per_m": 0.15,
+    "rotation_risk": 0.15,
+    "form": 0.05,
 }
 
 
@@ -43,5 +44,3 @@ def compute_player_score(player: Dict[str, Any],
         + weights["value_per_m"] * value_per_m
     )
     return final_score
-
-
